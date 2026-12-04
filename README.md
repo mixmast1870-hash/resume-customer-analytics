@@ -51,23 +51,30 @@ customers, orders, order_items, order_payments, order_reviews
   ▼
 Python / pandas + визуализация
 Метрики, heatmap retention, RFM-сегменты, бизнес-выводы
+```
 
-olist-customer-analytics/                       
+---
+
+## 📁 Структура репозитория
+
+```text
+olist-customer-analytics/
 ├── sql/
 │   ├── 00_create_tables.sql      # DDL raw-слоя
 │   ├── 01_mart_orders.sql        # витрина заказов
 │   ├── 02_mart_customers.sql     # витрина клиентов
 │   ├── 03_cohort_retention.sql   # когортный анализ
 │   └── 04_rfm.sql                # RFM-сегментация
-├── Python-analytics.ipynb     # EDA + визуализации + выводы
+├── Python-analytics.ipynb        # EDA + визуализации + выводы
 ├── reports/                      # графики (PNG)
 │   ├── cohort_heatmap.png
 │   ├── rfm_segments.png
 │   ├── order_distribution.png
 │   └── delivery_vs_review.png
-├──README.md
-├──Olist-Customer-Analytics.pptx
+├── README.md
+├── Olist-Customer-Analytics.pptx
 └── Аналитика.pbix
+```
 
 ---
 
@@ -120,27 +127,27 @@ Repeat rate = **3.00%**: из 93 358 клиентов только **2 801** с�
 
 RFM-сегментация:
 
-| Сегмент | Клиентов | % клиентов | % выручки |
-|---|---|---|---|
-| Champions | 11 694 | 12.53 | 20.69 |
-| Loyal | 12 063 | 12.92 | 19.79 |
-| Cant Lose Them | 11 276 | 12.08 | 19.61 |
-| At Risk | 11 645 | 12.47 | 19.51 |
-| Potential Loyalist | 22 921 | 24.55 | 9.99 |
-| Lost | 12 064 | 12.92 | 5.29 |
-| Hibernating | 11 695 | 12.53 | 5.10 |
+| Сегмент            | Клиентов   | % клиентов | % выручки |
+|--------------------|-----------:|-----------:|----------:|
+| Champions          |     11 694 |      12.53 |     20.69 |
+| Loyal              |     12 063 |      12.92 |     19.79 |
+| Can't Lose Them    |     11 276 |      12.08 |     19.61 |
+| At Risk            |     11 645 |      12.47 |     19.51 |
+| Potential Loyalist |     22 921 |      24.55 |      9.99 |
+| Lost               |     12 064 |      12.92 |      5.29 |
+| Hibernating        |     11 695 |      12.53 |      5.10 |
 
-**Топ-4 сегмента** (Champions, Loyal, Cant Lose Them, At Risk) — это
+**Топ-4 сегмента** (Champions, Loyal, Can't Lose Them, At Risk) — это
 **49.99% клиентов**, но **79.60% выручки**. Potential Loyalist — четверть клиентов,
 но лишь 10% выручки. Lost + Hibernating — четверть клиентов, но лишь ~10.4%.
 
 **Рекомендация:** приоритет удержания — Champions и Loyal (25% клиентов,
-~40% выручки). Приоритет реактивации — At Risk и Cant Lose Them (~25% клиентов,
+~40% выручки). Приоритет реактивации — At Risk и Can't Lose Them (~25% клиентов,
 ~39% выручки, при этом «спящие»).
 
-### 4. At Risk и Cant Lose Them — самая «дорогая» точка роста
+### 4. At Risk и Can't Lose Them — самая «дорогая» точка роста
 
-Два сегмента — **At Risk** (R=2, F≥3) и **Cant Lose Them** (R=1, F≥3) — вместе
+Два сегмента — **At Risk** (R=2, F≥3) и **Can't Lose Them** (R=1, F≥3) — вместе
 дают **22 921 клиента** и **39.12% выручки**. Это клиенты, которые раньше
 покупали часто, но давно не возвращались. Они уже принесли деньги и ещё
 не потеряны окончательно.
@@ -206,11 +213,14 @@ psql -U postgres -c "CREATE DATABASE olist;"
 
 # Python-зависимости
 pip install -r requirements.txt
+```
 
-2. Загрузка данных
+### 2. Загрузка данных
+
 Скачайте датасет с https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
-и положите CSV в data/
+и положите CSV в папку `data/`.
 
+```bash
 # Создать таблицы
 psql -U postgres -d olist -f sql/00_create_tables.sql
 
@@ -221,13 +231,19 @@ psql -U postgres -d olist <<'SQL'
 \copy order_items    FROM 'data/olist_order_items_dataset.csv'        WITH (FORMAT csv, HEADER true, ENCODING 'UTF8');
 \copy order_payments FROM 'data/olist_order_payments_dataset.csv'     WITH (FORMAT csv, HEADER true, ENCODING 'UTF8');
 \copy order_reviews  FROM 'data/olist_order_reviews_dataset.csv'      WITH (FORMAT csv, HEADER true, ENCODING 'UTF8');
+SQL
+```
 
-3. Построить витрины
+### 3. Построить витрины
+
+```bash
 psql -U postgres -d olist -f sql/01_mart_orders.sql
 psql -U postgres -d olist -f sql/02_mart_customers.sql
 psql -U postgres -d olist -f sql/03_cohort_retention.sql
 psql -U postgres -d olist -f sql/04_rfm.sql
+```
 
-4. Запустить python
+### 4. Запустить Python
 
-В ноутбуке в строке подключения к БД замените пароль postgres на свой
+Откройте `Python-analytics.ipynb` в Jupyter. В строке подключения к БД
+замените пароль `postgres` на свой.
