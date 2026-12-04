@@ -33,45 +33,41 @@ E-commerce платформы теряют клиентов после перв�
 ---
 
 ## 🏗️ Архитектура
+
+```text
 CSV (Olist, 5 файлов)
-│
-▼
-┌───────────────────┐
-│ Raw-слой (БД) │ customers, orders, order_items,
-│ │ order_payments, order_reviews
-└─────────┬─────────┘
-│
-▼
-┌───────────────────┐
-│ Аналитические │ mart_orders — 1 строка на заказ
-│ витрины │ mart_customers — 1 строка на клиента
-│ │ mart_cohort_retention — (когорта × месяц)
-│ │ mart_rfm — 1 строка на клиента + сегмент
-└─────────┬─────────┘
-│
-▼
-┌───────────────────┐
-│ Python / pandas │ Метрики, heatmap retention,
-│ + визуализация │ RFM-сегменты, бизнес-выводы
-└───────────────────┘
+  │
+  ▼
+Raw-слой (БД)
+customers, orders, order_items, order_payments, order_reviews
+  │
+  ▼
+Аналитические витрины
+  • mart_orders             — 1 строка на заказ
+  • mart_customers          — 1 строка на клиента
+  • mart_cohort_retention   — когорта × месяц
+  • mart_rfm                — 1 строка на клиента + сегмент
+  │
+  ▼
+Python / pandas + визуализация
+Метрики, heatmap retention, RFM-сегменты, бизнес-выводы
 
-## 📁 Структура репозитория
-
-olist-customer-analytics/
-├── data/ # CSV Olist (не коммитится)
+olist-customer-analytics/                       
 ├── sql/
-│ ├── 00_create_tables.sql # DDL raw-слоя
-│ ├── 01_mart_orders.sql # витрина заказов
-│ ├── 02_mart_customers.sql # витрина клиентов
-│ ├── 03_cohort_retention.sql # когортный анализ
-│ └── 04_rfm.sql # RFM-сегментация
-├── 01_eda_and_analysis.ipynb # EDA + визуализации + выводы
-├── reports/ # графики (PNG)
-│ ├── cohort_heatmap.png
-│ ├── rfm_segments.png
-│ ├── order_distribution.png
-│ └── delivery_vs_review.png
-└── README.md
+│   ├── 00_create_tables.sql      # DDL raw-слоя
+│   ├── 01_mart_orders.sql        # витрина заказов
+│   ├── 02_mart_customers.sql     # витрина клиентов
+│   ├── 03_cohort_retention.sql   # когортный анализ
+│   └── 04_rfm.sql                # RFM-сегментация
+├── Python-analytics.ipynb     # EDA + визуализации + выводы
+├── reports/                      # графики (PNG)
+│   ├── cohort_heatmap.png
+│   ├── rfm_segments.png
+│   ├── order_distribution.png
+│   └── delivery_vs_review.png
+├──README.md
+├──Olist-Customer-Analytics.pptx
+└── Аналитика.pbix
 
 ---
 
